@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glenn Highcove: simulations, explorers and tools</title>
+<style>
+  :root{--bg:#101215;--panel:#181b20;--line:#2a2f37;--ink:#e8e6e1;--dim:#a3a7ad;--accent:#e0a458;--blue:#6fa8dc;--red:#d0675b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Iowan Old Style",serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .draft{background:#3a2c12;color:#f3d9a8;font:13px/1.4 ui-sans-serif,system-ui,sans-serif;padding:8px 28px;text-align:center}
+  header{padding:56px 0 36px;display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:center;border-bottom:1px solid var(--line)}
+  h1{font-size:44px;margin:0 0 6px;font-weight:600;letter-spacing:.3px}
+  .mission{font-size:22px;line-height:1.45;margin:18px 0 6px;color:var(--accent);font-style:italic}
+  .qs{font-size:19px;line-height:1.55;margin:16px 0 14px;max-width:760px}
+  .pitch{font-size:21px;line-height:1.5;margin:18px 0 14px}
+  .bio{color:var(--dim);font-size:15px;margin:0 0 14px}
+  a{color:var(--accent)}
+  .contact a{font:15px ui-sans-serif,system-ui,sans-serif;text-decoration:none;border:1px solid var(--accent);padding:7px 14px;border-radius:6px;display:inline-block}
+  h2{font-size:28px;margin:56px 0 6px;font-weight:600}
+  .lede{color:var(--dim);margin:0 0 24px;max-width:760px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .tile img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#000}
+  .tile .body{padding:14px 16px 16px}
+  .tile h3{margin:0 0 6px;font-size:19px}
+  .tag{font:11px ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:var(--dim)}
+  .tile p{margin:6px 0 0;font-size:15px}
+  .key{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14.5px}
+  .key b{color:var(--accent);font:600 11px ui-sans-serif,system-ui,sans-serif;letter-spacing:.8px;text-transform:uppercase;margin-right:6px}
+  .note{font:12px ui-sans-serif,system-ui,sans-serif;color:var(--dim);margin-top:8px}
+  .band{background:#14171b;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0 40px;margin-top:56px}
+  .band h2{margin-top:40px}
+  .how{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px}
+  .how div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .how h3{margin:0 0 6px;font-size:17px}
+  .how p{margin:0;font-size:15px}
+  .stats{display:flex;gap:28px;flex-wrap:wrap;margin:10px 0 26px;font:14px ui-sans-serif,system-ui,sans-serif;color:var(--dim)}
+  .stats b{display:block;font:600 30px Georgia,serif;color:var(--ink)}
+  .stories{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  footer{margin:64px 0 40px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+  /* lamp HUD */
+  .hud{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .lamp{position:relative;width:86px;height:220px}
+  .glass{position:absolute;left:13px;top:34px;width:60px;height:140px;border-radius:30px 30px 22px 22px;background:linear-gradient(#2b1a3a,#4a1f2d);overflow:hidden;box-shadow:0 0 40px rgba(224,120,90,.35)}
+  .cap{position:absolute;left:24px;top:14px;width:38px;height:24px;background:#5b5f66;border-radius:8px 8px 2px 2px}
+  .base{position:absolute;left:6px;top:170px;width:74px;height:46px;background:#5b5f66;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+  .blob{position:absolute;border-radius:50%;filter:blur(1px);animation:rise linear infinite}
+  @keyframes rise{0%{transform:translateY(140px) scale(.8)}50%{transform:translateY(40px) scale(1.15)}100%{transform:translateY(140px) scale(.8)}}
+  .hudkey{font:12px ui-sans-serif,system-ui,sans-serif;color:var(--dim);width:220px}
+  .hudkey div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:3px 0}
+  .hudkey i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+  .feat{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:26px}
+  .feat.flip{grid-template-columns:1fr 1.55fr}.feat.flip .media{order:2}
+  .feat .media img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px}.strip img{aspect-ratio:16/10}
+  .feat .txt{padding:22px 24px 22px 0}.feat.flip .txt{padding:22px 0 22px 24px}
+  .feat h3{font-size:26px;margin:4px 0 10px}.feat p{margin:0 0 10px}
+  .capt{font:12px ui-sans-serif,system-ui,sans-serif;color:var(--dim);padding:6px 10px}
+  .also{columns:2;column-gap:40px;font-size:15px}.also p{break-inside:avoid;margin:0 0 12px}.also b{color:var(--ink)}
+  @media (max-width:820px){.feat,.feat.flip{grid-template-columns:1fr}.feat .txt,.feat.flip .txt{padding:0 18px 18px}.also{columns:1}}
+  @media (max-width:820px){header{grid-template-columns:1fr}.how,.stories{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="draft">Draft for review · figures as of 29 Nov 2026</div>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>Glenn Highcove</h1>
+    <div class="tag">Simulations, explorers and tools, built with AI</div>
+    <p class="mission">I view apps as the exploration of dreams, the broadening of my understanding of science, and realizing the landscape of consequences, while using AI to create beautiful workable visualizations, tools, explorers, and simulators to create new ideas and questions, and hopefully new answers&hellip; and more questions.</p>
+    <p class="qs">What does an asteroid look like from its own nose on the way in? How long until low Earth orbit chokes on its own debris? Why does a soft-storey building fail at 4.5 seconds while its retrofit stands? What does a cut stone do with light, facet by facet?</p>
+    <p class="contact"><a href="https://www.linkedin.com/in/glenn-highcove-ab08162">LinkedIn</a></p>
+  </div>
+  <div class="hud" title="Draft: a CSS stand-in for the live lava-lamp HUD">
+    <div class="lamp"><div class="cap"></div>
+      <div class="glass">
+        <div class="blob" style="left:8px;width:26px;height:26px;background:#e0a458;animation-duration:9s"></div>
+        <div class="blob" style="left:26px;width:20px;height:20px;background:#d0675b;animation-duration:12s;animation-delay:-4s"></div>
+        <div class="blob" style="left:14px;width:16px;height:16px;background:#6fa8dc;animation-duration:15s;animation-delay:-8s"></div>
+        <div class="blob" style="left:32px;width:14px;height:14px;background:#9fd39a;animation-duration:11s;animation-delay:-2s"></div>
+      </div><div class="base"></div></div>
+    <div class="hudkey">
+      <div><span><i style="background:#e0a458"></i>apps released</span><span>39</span></div>
+      <div><span><i style="background:#d0675b"></i>releases, 21–29 Nov</span><span>178</span></div>
+      <div><span><i style="background:#6fa8dc"></i>builds since 20 Oct</span><span>~330</span></div>
+      <div><span><i style="background:#9fd39a"></i>shared libraries</span><span>47</span></div>
+    </div>
+  </div>
+</header>
+
+<h2>Featured</h2>
+<div class="feat"><div class="media"><img src="img/layout_first_open.png" alt=""><div class="capt">Opening view: Chelyabinsk, 2013, the shock heating the air ahead of the body. Below: the Tunguska airburst at 40 s and 3 min, and Chicxulub's crater opening.</div><div class="strip"><img src="img/tunguska_side.png" alt=""><img src="img/tunguska_mushroom.png" alt=""><img src="img/chicxulub_impact_orbit.png" alt=""></div></div><div class="txt"><span class="tag">Space · impacts</span><h3>Orbital sandbox</h3><p>Asteroid impacts, orbital bombardment and planetary defence on a 3D globe, using the effects equations of Collins, Melosh and Marcus (2005). Chelyabinsk, Tunguska, Meteor Crater and Chicxulub play out from entry to aftermath, with a director camera that cuts at entry glow, breakup and blast. You can ride the body in.</p><p>The odder cases include a car, a cruise ship, Skylab or Deimos thrown at Earth, the Moon-forming Theia impact in three published set-ups, and an interstellar 5 km body at 300 km/s.</p><div class="key"><b>Key</b>The shared impact model bursts a Chelyabinsk-like body at 32.8 km with about 465 kt, against the recorded ~30 km and 400–500 kt.</div></div></div>
+<div class="feat flip"><div class="media"><img src="img/run_megaconstellation.png" alt=""><div class="capt">2074 in a what-if run: 2 million objects of 10 cm and up in low orbit.</div></div><div class="txt"><span class="tag">Space · orbital debris</span><h3>Debris cascade</h3><p>Today's low Earth orbit, about 30,000 objects from the public CelesTrak catalogue, runs forward for decades under NASA's standard breakup model. Every object is a dot on its own orbit, with Kepler's equation solved on the graphics card. A 40-seed Monte Carlo spread gives a critical number for each altitude shell. You can also knock fictional asteroids into the atmosphere and watch the chain reactions.</p><div class="key"><b>Key</b>Cosmos 1408's fragment count comes out at 1,371 against 1,806 observed; Fengyun-1C's at 867 against 3,532, and the table says so.</div></div></div>
+<div class="feat"><div class="media"><img src="img/midcollapse_playback_1366x768.png" alt=""><div class="capt">A collapse in playback, member by member.</div></div><div class="txt"><span class="tag">Structures · earthquakes</span><h3>Demolition sandbox and Quake shake table</h3><p>A 3D frame solver works out demand against capacity for every member, and falling debris runs in a physics engine. Before each run you predict whether the building will stand and are scored against the result. Two computer players play Reverse Jenga, explaining each pull. Towers go up to a mile-high design, with a lesson on the square-cube law. The shake table drives the same frame with recorded earthquakes.</p><div class="key"><b>Key</b>On the recorded 1994 ground motion, a soft-storey building fails at 4.5 s while its retrofit stands.</div></div></div>
+<div class="feat flip"><div class="media"><img src="img/die_d20_peridot_bevel.png" alt=""><div class="capt">A d20 cut from peridot, with its fairness check beside it.</div></div><div class="txt"><span class="tag">Optics · gemmology</span><h3>Jeweler and the Dice Maker</h3><p>A rough crystal is cut one facet at a time and ray-traced with each stone's refractive index and dispersion, then graded, valued and set. The Dice Maker turns the same renderer on gem dice and checks each one's fairness by rolling it 10,000 times.</p><div class="key"><b>Key</b>It replays the Cullinan's 3,106 ct rough into Cullinan I–IX at their recorded weights.</div></div></div>
+<div class="feat"><div class="media"><img src="img/galton_path.png" alt=""><div class="capt">The Galton waterfall.</div></div><div class="txt"><span class="tag">Calm technology · live data</span><h3>The Ambient suite</h3><p>Visuals for a ceiling projector or a night screen. The lava lamp's wax follows live data, the outdoor temperature or local traffic, and one live extra runs at a time: a sparkle for each new Wikipedia article, a pulse for each USGS earthquake, or an aurora glow from NOAA's Kp index. The Galton board's bins drain, so its bell curve keeps forming and never freezes.</p><div class="key"><b>Key</b>Several live variables read at a glance, with your location coarsened for privacy. The lamp at the top of this page is the same idea.</div></div></div>
+<div class="feat flip"><div class="media"><img src="img/wilson_0.100s.png" alt=""><div class="capt">A 1,000 kg surface charge at 0.1 s, with its condensation cloud. Below: the shock front at 30 ms, an incendiary raid merging over 20 minutes, and a rod from orbit.</div><div class="strip"><img src="img/shock_0.030s.png" alt=""><img src="img/inc_fires_merged_20min.jpg" alt=""><img src="img/rod_bld1_hit.jpg" alt=""></div></div><div class="txt"><span class="tag">Effects · structures · scenarios</span><h3>Effects bench and Air Strike: movie effects made real</h3><p>It started from the look of film explosions and became a set of test benches. The Effects bench shows the shock front bending light as high-speed film does, sized by Kingery-Bulmash and Rankine-Hugoniot; a humidity slider forms a Wilson condensation cloud where the air drops below its dew point. It films at up to 100,000 frames a second, and close in the blast outruns its own sound.</p><p>Air Strike carries the same physics into whole scenes, from the 1600s to invented futures: how buildings and simulated people fare under blast and fire, and how fire spreads house to house by construction type. Future scenarios include tungsten rods dropped from orbit on the Orbital sandbox's own code, and a domed Mars colony built to NASA figures.</p><div class="key"><b>Key</b>A rod released from 400 km reaches the ground in 5 min 5 s, and its card explains that only about 4% of its energy reaches the air as blast.</div><div class="note">Draft assets: some Air Strike aircraft models are made from photos. A commercial phase would license them or replace them with original work.</div></div></div>
+<div class="feat"><div class="media"><img src="img/cr3_showdown.png" alt=""><div class="capt">A showdown, with the tells you noticed listed on the left.</div></div><div class="txt"><span class="tag">Visual signals · behaviour</span><h3>Card Room</h3><p>The back room of an 1884 saloon in 3D, played against faces with expressions. Everything you read off the other players is a visual signal: who looks away, who stares, the ashtray that fills faster under pressure, smoke blown at a rival. A &ldquo;What you noticed&rdquo; panel lists the tells you caught, and each tell is labelled by how well research supports it.</p><p>A facial coach at your shoulder nods or winces at your play and gives its reason, using only what you can see.</p><div class="key"><b>Key</b>Only the arm's push of chips has study support (Slepian et al. 2013); the classic book tells are marked untested. The coach reacts about 14 times per 100 good decisions and 17 per 100 sloppy ones, so it doesn't nag.</div></div></div>
+<div class="feat flip"><div class="media"><img src="img/watch_gods_eye.png" alt=""><div class="capt">Tarneeb, watched with God's-eye and commentary on: each bid comes with its reason.</div></div><div class="txt"><span class="tag">Learning · games of the world</span><h3>The Card Club</h3><p>A large-print club for learning card games across every family: trick-taking, rummy, capture, bridge and a poker room that runs in historical order back to primero, with dozens of international games among them. You can watch the members play each other with every move's reason shown, switch on a god's-eye view, or deal a hand of your choosing mid-game.</p><div class="key"><b>Key</b>Bridge is played on SAYC written as data, about 150 rules each tied to its booklet page; the capture games cite pagat and the WBF Laws.</div></div></div>
+<div class="feat"><div class="media"><img src="img/f11_slow_motion_replay.png" alt=""></div><div class="txt"><span class="tag">Sports · physics</span><h3>Billiards</h3><p>Eight-ball, snooker, three-cushion and about 14 more games on published billiards physics. In a watched match, each AI player shows its reasoning, odds and rejected alternatives before every shot. A &ldquo;beyond human&rdquo; mode pushes balls to 150 m/s, with damage from material data.</p><div class="key"><b>Key</b>Throw matches Alciatore's published figures to within 0.05°. A 12 m/s break scorches the cloth to 289 °C, and balls break at about 33 m/s.</div></div></div>
+<div class="feat flip"><div class="media"><img src="img/v070_1989_follow_slowmo_into_wreck.png" alt=""></div><div class="txt"><span class="tag">Rail physics</span><h3>Train wreck</h3><p>The NTSB report on the 1989 San Bernardino runaway as a model you can run: brake-pipe signals, wheel heat, shoe burn-away and the pile-up. Era presets run from an 1890s 4-4-0 on straight air to modern ECP brakes and PTC.</p><div class="key"><b>Key</b>The derailment point lands at MP 486.63 against the report's 486.6–486.8; derailment speed comes out at 151 mph against 100–110, and the table shows both.</div></div></div>
+
+<h2>Minds inside the apps</h2>
+<p class="lede">Many of the apps are populated by AI agents, each held to what it could know.</p>
+<div class="also">
+<p><b>Players who explain themselves.</b> In Billiards, each AI player shows its reasoning, its odds and the shots it rejected before every stroke. In Demolition's Reverse Jenga, a game card gives the reasoning behind each pull.</p>
+<p><b>Agents that know only what they could know.</b> On the 1853 river, each crewman acts on his own knowledge: the pilot steers by his memory of last trip's bottom and the leadsman's calls. In the Urban raid, each side sees only what its own eyes, lookouts and radios report, with delays and errors.</p>
+<p><b>Tests that the AI doesn't cheat.</b> Mahjong runs a test that no AI player sees hidden tiles; it caught one leak. The Poker Tournament checks that no opponent's cards or reasons reach the screen, and that nothing moves while paused.</p>
+<p><b>A coach that sees only what you see.</b> In the card rooms, a face at your shoulder nods or winces at your play and gives its reason in words, using only the information you have.</p>
+<p><b>Crowds with human biases.</b> Casino patrons follow prospect theory and the gambler's fallacy, and gossip moves trust between them. The house's surveillance desk corrects its own flags for multiple comparisons.</p>
+<p><b>Directors that know the story.</b> A shared camera director cuts to what matters: entry glow, breakup and blast in Orbital, the hottest fight in Delta, a ride on the shell to the target in Fire Mission.</p>
+</div>
+
+<h2>More to explore</h2>
+<div class="grid">
+<div class="tile"><img src="img/07_planner_mars_porkchop.png" alt=""><div class="body"><span class="tag">Space education</span><h3>Maneuver</h3><p>Ten orbital-mechanics lessons, each ending in &ldquo;try the burn&rdquo;, and a porkchop planner for any date from 1800 to 2050.</p><div class="key"><b>Key</b>Mission checks fixed before the first run: Apollo 11 TLI within 0.8%, Perseverance within 0.6%.</div></div></div>
+<div class="tile"><img src="img/strike_truss.png" alt=""><div class="body"><span class="tag">Space · structures</span><h3>Space demolition (ISS)</h3><p>Debris strikes on a 226-node, 420 t model of the ISS frame. Strikes stack, each module has a leak clock, and you can shut the hatches.</p><div class="key"><b>Key</b>Christiansen's ballistic-limit figure is reproduced: 0.66 cm at 7 km/s and 0.52 cm at 10 km/s.</div></div></div>
+<div class="tile"><img src="img/craps_loaded_dice_tracker_autobet.png" alt=""><div class="body"><span class="tag">Statistics</span><h3>The Dice tray</h3><p>Loaded dice made with offset-mass physics, so no other part of the code knows a die is loaded. A detective's desk scores your guesses for calibration.</p><div class="key"><b>Key</b>A loaded pair looks unusual at 400 throws and is flagged by 800.</div></div></div>
+<div class="tile"><img src="img/mj070_resumed_hand_1440.png" alt=""><div class="body"><span class="tag">Teaching · AI players</span><h3>Mahjong</h3><p>3D mahjong in four rulesets, with lessons, a coach and tournaments, built for watching and learning.</p><div class="key"><b>Key</b>A test checks that no AI player sees hidden tiles, and it caught one leak.</div></div></div>
+<div class="tile"><img src="img/hr_stand_winners_circle.png" alt=""><div class="body"><span class="tag">Genetics</span><h3>Horse racing</h3><p>Horses bred from equine genes: MSTN for sprinter or stayer, colour genes and an inbreeding coefficient, racing on a full pari-mutuel tote.</p><div class="key"><b>Key</b>The favourite wins 34.5% of the time, against about 33% in published racing results.</div></div></div>
+</div>
+</div>
+<section class="band"><div class="wrap">
+<h2>The landscape of consequences</h2>
+<p class="lede">These sims set the recorded effects beside the version many of us know from movies and games. They show effects and consequences only, over generated targets.</p>
+<div class="feat"><div class="media"><img src="img/fast_rope.png" alt=""><div class="capt">Helicopters fast-roping onto the target building. Below: the ops centre with drone and nose-camera feeds, a commander's reasoning, and a fight for a town plaza.</div><div class="strip"><img src="img/ops_centre_mid_raid.png" alt=""><img src="img/reasoning_commander.png" alt=""><img src="img/plaza_takeover_mid_fight.png" alt=""></div></div><div class="txt"><span class="tag">Government · organized crime</span><h3>Urban: a raid, from both sides</h3><p>A close-quarters raid where every person acts on their own senses, plans and motives. It simulates what a government force faces when it goes after a heavily armed criminal organization inside its own country: helicopters fast-roping onto a roof, lookouts calling the approach over the radio, a target who may hide behind his guard, run, drive off or take a tunnel, and civilians who flee, shelter or film from a window.</p><p>Neither side sees more than its own eyes, lookouts and radio nets report, with delays and errors. An ops-centre view shows the government's picture: drone and helicopter cameras beside a sorted intel feed that reads the raid and never steers it.</p><p>A raid in a civilian area is risky for everyone involved, including the people being raided, and a standoff that ends badly helps no one. The sim is a place to test those decisions, and the alternatives to a raid, before anyone is put at risk.</p><p><i>Watching footage of a real raid, I saw a helicopter full of special forces ready to rope down just as our sim does, and how precarious it all was against even one vehicle. It was eerie.</i></p><div class="key"><b>Key</b>Calibrated against a 2023 capture operation over 20 seeds per level: soldiers killed to defenders killed comes out at 1:1.5 against the record's 1:1.9; killed to wounded runs 1:1 to 1:2 against 1:3.5, and the gap is stated.</div></div></div>
+<div class="grid">
+
+<div class="tile"><img src="img/rings_key_night.png" alt=""><div class="body"><span class="tag">Nuclear effects · generated city</span><h3>Blast effects 3D: the flash and the eyes</h3>
+<p>Many people picture incineration or radiation sickness. Over much of a city the flash does the harm, with burns nearer in and blindness further out.</p>
+<div class="key"><b>Key</b>For a 20 kt air burst, 3rd-degree skin burns reach 2.5 km. Retinal burns reach 32 km on a clear day and 54 km at night (Glasstone &amp; Dolan, Fig. 12.88).</div></div></div>
+
+<div class="tile"><img src="img/mammoth_split_xray.png" alt=""><div class="body"><span class="tag">Terminal ballistics</span><h3>Ballistics</h3>
+<p>A slow-motion X-ray cutaway of a projectile through 10% gel and layered anatomy, from a fictional orc to a mammoth.</p>
+<div class="key"><b>Key</b>Draft: the wound the films show, beside what the gel records.</div></div></div>
+
+<div class="tile"><img src="img/arena_siege_bertha_korea.png" alt=""><div class="body"><span class="tag">Blast and fragments</span><h3>The Arena engine</h3>
+<p>Detonate any of 207 catalogued munitions or fire rounds into plates and vehicles. Every number carries its source.</p>
+<div class="key"><b>Key</b>105 mm fragment reach comes out at 21 m against 16.9 m measured. Six apps share this engine.</div></div></div>
+
+<div class="tile"><img src="img/bertha_0_03s.png" alt=""><div class="body"><span class="tag">Artillery</span><h3>Fire Mission and Artillery Golf</h3><p>Tube and rocket artillery in 3D: you play the observer, the gunner or the fire direction centre. Artillery Golf turns the procedure into a game played over actual landscapes.</p><div class="key"><b>Key</b>Fragment reach of a 105 mm round comes out at 21 m against 16.9 m measured.</div><div class="note">Draft assets: gun models made from photos.</div></div></div>
+
+</div></div></section>
+<div class="wrap">
+<h2>Also built</h2>
+<p class="lede">History, games and household tools, one line each.</p>
+<div class="also">
+<p><b>Naval strike bench and Pacific Hi-71.</b> A sourced flooding and torpedo model replays a 1944 convoy night beside the JANAC record; broken hulls float as two bodies.</p>
+<p><b>River Pilot and River Hamlet.</b> An 1853 river where each crewman acts only on what he knows, and the landing town's books balance to the cent.</p>
+<p><b>The Saloon family.</b> Four period casinos on one engine, with a surveillance desk that corrects its flags for multiple comparisons. Play money.</p>
+<p><b>Delta.</b> A ground battle sandbox at platoon to battalion scale, with artillery, gunships and air-cav lifts on one ballistics integrator.</p>
+<p><b>PBR river patrol.</b> Crew a patrol boat from any station; the helmsman is a crewman who takes orders.</p>
+<p><b>Supergun.</b> The Paris Gun, HARP and Babylon, with barrel physics and flight over a rotating Earth.</p>
+<p><b>Below the Layer.</b> A teaching sandbox on underwater acoustics, with ray-traced ocean sound in dB.</p>
+<p><b>Frontier county.</b> An 1884 county that runs itself; zoom from county to town to one person's story.</p>
+<p><b>Smoke and Drink explorer.</b> The Card Room's cigars, pipes and drinks to turn over, light and pour, with burn times by ring gauge.</p>
+<p><b>Poker Tournament.</b> A large modern tournament: the clock, flights, table balancing and the bubble played hand-for-hand.</p>
+<p><b>Word Lab.</b> Vocabulary and word roots for SAT study, with a word-roots tile game.</p>
+<p><b>Pellet grill.</b> A grill shown as a heat machine you can see inside, with its controller run live against a PID loop.</p>
+<p><b>Mansion.</b> A seeded country house watched at night, with EMF, temperature and sound meters.</p>
+<p><b>Creators.</b> An editor for the ship, submarine and rail models the other sims use.</p>
+</div>
+<h2>How it's built</h2>
+<p class="lede">Since late October I've directed a crew of AI coding agents through about 40 interactive simulations.</p>
+<div class="stats">
+  <div><b>~330</b>builds handed over, 20 Oct – 29 Nov</div>
+  <div><b>178</b>versioned releases of 39 apps, 21–29 Nov</div>
+  <div><b>146</b>confirmed by hash on a second machine</div>
+  <div><b>47</b>shared libraries, ~25 used by 3+ apps</div>
+</div>
+<div class="how">
+  <div><h3>A coordinator and a builder per app</h3><p>A coordinating Claude session turns my play-testing notes, often a single line, into scoped briefs. Each builder owns one app and reports what changed, what it checked and what came out red.</p></div>
+  <div><h3>Checks written down before the first run</h3><p>With a period crew aboard, a steamboat's season returned −13% against a sourced 8–10%. That result stayed on the board, and the decision came to me.</p></div>
+  <div><h3>"Identical" is proved with hashes</h3><p>A shell hook once made <code>diff</code> report matching files that differed. A builder caught it, the torpedo regression it had hidden was fixed, and since then every builder compares files by hash.</p></div>
+  <div><h3>Play-testing becomes design rules</h3><p>After I said "I thought we had people doing things," design rule 17 became: anything a log says is happening must be visible on screen. Every builder audits for it.</p></div>
+  <div><h3>Builders agree shared code</h3><p>Two builders worked out an economic interface between their apps through the coordinator, then shared a vessel library for hull contact, the 1850s rules of the water and landing operations.</p></div>
+  <div><h3>Every release goes to me first</h3><p>I play each build and decide what comes next. Findings along the way feed the next build.</p></div>
+</div>
+
+<h2>About</h2>
+<p class="lede">Twenty years in ad tech and digital media. Before and alongside that: video production for eSimGames' Steel Beasts, a professional tank simulator used by NATO militaries; Sony Online Entertainment (Jeopardy! Online); and publisher-side ad operations for Armor Games.</p>
+<footer>I direct the work and make the decisions. Claude builders write the code, and a coordinating Claude session reviews each build before release. Playable builds are available on request. · <a href="https://www.linkedin.com/in/glenn-highcove-ab08162">LinkedIn</a></footer>
+</div>
+</body>
+</html>
