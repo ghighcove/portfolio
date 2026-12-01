@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
 <title>Glenn Highcove: simulations, explorers and tools</title>
 <style>
   :root{--bg:#101215;--panel:#181b20;--line:#2a2f37;--ink:#e8e6e1;--dim:#a3a7ad;--accent:#e0a458;--blue:#6fa8dc;--red:#d0675b;}
@@ -31,6 +32,19 @@
   .key{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14.5px}
   .key b{color:var(--accent);font:600 11px ui-sans-serif,system-ui,sans-serif;letter-spacing:.8px;text-transform:uppercase;margin-right:6px}
   .note{font:12px ui-sans-serif,system-ui,sans-serif;color:var(--dim);margin-top:8px}
+  .teach{margin-top:8px;font-size:14.5px;color:var(--ink)}
+  .teach b{color:var(--blue);font:600 11px ui-sans-serif,system-ui,sans-serif;letter-spacing:.8px;text-transform:uppercase;margin-right:6px}
+  .feat .media video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000}
+  .strip.two{grid-template-columns:repeat(2,1fr)}
+  /* the dice desk */
+  .desk{display:flex;justify-content:center;align-items:center;background:#0c0e11;padding:14px 0}
+  .desk canvas{width:300px;height:300px;display:block}
+  .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .ctl button{font:13px ui-sans-serif,system-ui,sans-serif;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 11px;cursor:pointer}
+  .ctl button:hover,.ctl button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+  /* the crew diagram */
+  .crew{margin:10px 0 26px;max-width:860px}
+  .crew svg{width:100%;height:auto;display:block}
   .band{background:#14171b;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0 40px;margin-top:56px}
   .band h2{margin-top:40px}
   .how{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px}
@@ -62,6 +76,7 @@
   .also{columns:2;column-gap:40px;font-size:15px}.also p{break-inside:avoid;margin:0 0 12px}.also b{color:var(--ink)}
   @media (max-width:820px){.feat,.feat.flip{grid-template-columns:1fr}.feat .txt,.feat.flip .txt{padding:0 18px 18px}.also{columns:1}}
   @media (max-width:820px){header{grid-template-columns:1fr}.how,.stories{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion: reduce){.blob{animation:none}}
 </style>
 </head>
 <body>
@@ -94,16 +109,16 @@
 </header>
 
 <h2>Featured</h2>
-<div class="feat"><div class="media"><img src="img/layout_first_open.png" alt=""><div class="capt">Opening view: Chelyabinsk, 2013, the shock heating the air ahead of the body. Below: the Tunguska airburst at 40 s and 3 min, and Chicxulub's crater opening.</div><div class="strip"><img src="img/tunguska_side.png" alt=""><img src="img/tunguska_mushroom.png" alt=""><img src="img/chicxulub_impact_orbit.png" alt=""></div></div><div class="txt"><span class="tag">Space · impacts</span><h3>Orbital sandbox</h3><p>Asteroid impacts, orbital bombardment and planetary defence on a 3D globe, using the effects equations of Collins, Melosh and Marcus (2005). Chelyabinsk, Tunguska, Meteor Crater and Chicxulub play out from entry to aftermath, with a director camera that cuts at entry glow, breakup and blast. You can ride the body in.</p><p>The odder cases include a car, a cruise ship, Skylab or Deimos thrown at Earth, the Moon-forming Theia impact in three published set-ups, and an interstellar 5 km body at 300 km/s.</p><div class="key"><b>Key</b>The shared impact model bursts a Chelyabinsk-like body at 32.8 km with about 465 kt, against the recorded ~30 km and 400–500 kt.</div></div></div>
-<div class="feat flip"><div class="media"><img src="img/run_megaconstellation.png" alt=""><div class="capt">2074 in a what-if run: 2 million objects of 10 cm and up in low orbit.</div></div><div class="txt"><span class="tag">Space · orbital debris</span><h3>Debris cascade</h3><p>Today's low Earth orbit, about 30,000 objects from the public CelesTrak catalogue, runs forward for decades under NASA's standard breakup model. Every object is a dot on its own orbit, with Kepler's equation solved on the graphics card. A 40-seed Monte Carlo spread gives a critical number for each altitude shell. You can also knock fictional asteroids into the atmosphere and watch the chain reactions.</p><div class="key"><b>Key</b>Cosmos 1408's fragment count comes out at 1,371 against 1,806 observed; Fengyun-1C's at 867 against 3,532, and the table says so.</div></div></div>
-<div class="feat"><div class="media"><img src="img/midcollapse_playback_1366x768.png" alt=""><div class="capt">A collapse in playback, member by member.</div></div><div class="txt"><span class="tag">Structures · earthquakes</span><h3>Demolition sandbox and Quake shake table</h3><p>A 3D frame solver works out demand against capacity for every member, and falling debris runs in a physics engine. Before each run you predict whether the building will stand and are scored against the result. Two computer players play Reverse Jenga, explaining each pull. Towers go up to a mile-high design, with a lesson on the square-cube law. The shake table drives the same frame with recorded earthquakes.</p><div class="key"><b>Key</b>On the recorded 1994 ground motion, a soft-storey building fails at 4.5 s while its retrofit stands.</div></div></div>
-<div class="feat flip"><div class="media"><img src="img/die_d20_peridot_bevel.png" alt=""><div class="capt">A d20 cut from peridot, with its fairness check beside it.</div></div><div class="txt"><span class="tag">Optics · gemmology</span><h3>Jeweler and the Dice Maker</h3><p>A rough crystal is cut one facet at a time and ray-traced with each stone's refractive index and dispersion, then graded, valued and set. The Dice Maker turns the same renderer on gem dice and checks each one's fairness by rolling it 10,000 times.</p><div class="key"><b>Key</b>It replays the Cullinan's 3,106 ct rough into Cullinan I–IX at their recorded weights.</div></div></div>
-<div class="feat"><div class="media"><img src="img/galton_path.png" alt=""><div class="capt">The Galton waterfall.</div></div><div class="txt"><span class="tag">Calm technology · live data</span><h3>The Ambient suite</h3><p>Visuals for a ceiling projector or a night screen. The lava lamp's wax follows live data, the outdoor temperature or local traffic, and one live extra runs at a time: a sparkle for each new Wikipedia article, a pulse for each USGS earthquake, or an aurora glow from NOAA's Kp index. The Galton board's bins drain, so its bell curve keeps forming and never freezes.</p><div class="key"><b>Key</b>Several live variables read at a glance, with your location coarsened for privacy. The lamp at the top of this page is the same idea.</div></div></div>
-<div class="feat flip"><div class="media"><img src="img/wilson_0.100s.png" alt=""><div class="capt">A 1,000 kg surface charge at 0.1 s, with its condensation cloud. Below: the shock front at 30 ms, an incendiary raid merging over 20 minutes, and a rod from orbit.</div><div class="strip"><img src="img/shock_0.030s.png" alt=""><img src="img/inc_fires_merged_20min.jpg" alt=""><img src="img/rod_bld1_hit.jpg" alt=""></div></div><div class="txt"><span class="tag">Effects · structures · scenarios</span><h3>Effects bench and Air Strike: movie effects made real</h3><p>It started from the look of film explosions and became a set of test benches. The Effects bench shows the shock front bending light as high-speed film does, sized by Kingery-Bulmash and Rankine-Hugoniot; a humidity slider forms a Wilson condensation cloud where the air drops below its dew point. It films at up to 100,000 frames a second, and close in the blast outruns its own sound.</p><p>Air Strike carries the same physics into whole scenes, from the 1600s to invented futures: how buildings and simulated people fare under blast and fire, and how fire spreads house to house by construction type. Future scenarios include tungsten rods dropped from orbit on the Orbital sandbox's own code, and a domed Mars colony built to NASA figures.</p><div class="key"><b>Key</b>A rod released from 400 km reaches the ground in 5 min 5 s, and its card explains that only about 4% of its energy reaches the air as blast.</div><div class="note">Draft assets: some Air Strike aircraft models are made from photos. A commercial phase would license them or replace them with original work.</div></div></div>
-<div class="feat"><div class="media"><img src="img/cr3_showdown.png" alt=""><div class="capt">A showdown, with the tells you noticed listed on the left.</div></div><div class="txt"><span class="tag">Visual signals · behaviour</span><h3>Card Room</h3><p>The back room of an 1884 saloon in 3D, played against faces with expressions. Everything you read off the other players is a visual signal: who looks away, who stares, the ashtray that fills faster under pressure, smoke blown at a rival. A &ldquo;What you noticed&rdquo; panel lists the tells you caught, and each tell is labelled by how well research supports it.</p><p>A facial coach at your shoulder nods or winces at your play and gives its reason, using only what you can see.</p><div class="key"><b>Key</b>Only the arm's push of chips has study support (Slepian et al. 2013); the classic book tells are marked untested. The coach reacts about 14 times per 100 good decisions and 17 per 100 sloppy ones, so it doesn't nag.</div></div></div>
-<div class="feat flip"><div class="media"><img src="img/watch_gods_eye.png" alt=""><div class="capt">Tarneeb, watched with God's-eye and commentary on: each bid comes with its reason.</div></div><div class="txt"><span class="tag">Learning · games of the world</span><h3>The Card Club</h3><p>A large-print club for learning card games across every family: trick-taking, rummy, capture, bridge and a poker room that runs in historical order back to primero, with dozens of international games among them. You can watch the members play each other with every move's reason shown, switch on a god's-eye view, or deal a hand of your choosing mid-game.</p><div class="key"><b>Key</b>Bridge is played on SAYC written as data, about 150 rules each tied to its booklet page; the capture games cite pagat and the WBF Laws.</div></div></div>
-<div class="feat"><div class="media"><img src="img/f11_slow_motion_replay.png" alt=""></div><div class="txt"><span class="tag">Sports · physics</span><h3>Billiards</h3><p>Eight-ball, snooker, three-cushion and about 14 more games on published billiards physics. In a watched match, each AI player shows its reasoning, odds and rejected alternatives before every shot. A &ldquo;beyond human&rdquo; mode pushes balls to 150 m/s, with damage from material data.</p><div class="key"><b>Key</b>Throw matches Alciatore's published figures to within 0.05°. A 12 m/s break scorches the cloth to 289 °C, and balls break at about 33 m/s.</div></div></div>
-<div class="feat flip"><div class="media"><img src="img/v070_1989_follow_slowmo_into_wreck.png" alt=""></div><div class="txt"><span class="tag">Rail physics</span><h3>Train wreck</h3><p>The NTSB report on the 1989 San Bernardino runaway as a model you can run: brake-pipe signals, wheel heat, shoe burn-away and the pile-up. Era presets run from an 1890s 4-4-0 on straight air to modern ECP brakes and PTC.</p><div class="key"><b>Key</b>The derailment point lands at MP 486.63 against the report's 486.6–486.8; derailment speed comes out at 151 mph against 100–110, and the table shows both.</div></div></div>
+<div class="feat"><div class="media"><video class="clip" muted playsinline loop preload="none" poster="img/clip_orbital_airburst.jpg" aria-label="The Tunguska airburst from the side"><source src="img/clip_orbital_airburst.mp4" type="video/mp4"></video><div class="capt">Tunguska, 1908, from the side: the body comes in, bursts in the air, and its cloud rises. Below: the cloud at 3 min, and Chicxulub's crater opening.</div><div class="strip two"><img src="img/tunguska_mushroom.webp" alt="The Tunguska cloud three minutes after the burst"><img src="img/chicxulub_impact_orbit.webp" alt="Chicxulub's crater opening, seen from orbit"></div></div><div class="txt"><span class="tag">Space · impacts</span><h3>Orbital sandbox</h3><p>Asteroid impacts, orbital bombardment and planetary defence on a 3D globe, using the effects equations of Collins, Melosh and Marcus (2005). Chelyabinsk, Tunguska, Meteor Crater and Chicxulub play out from entry to aftermath, with a director camera that cuts at entry glow, breakup and blast. You can ride the body in.</p><p>The odder cases include a car, a cruise ship, Skylab or Deimos thrown at Earth, the Moon-forming Theia impact in three published set-ups, and an interstellar 5 km body at 300 km/s.</p><div class="key"><b>Key</b>The shared impact model bursts a Chelyabinsk-like body at 32.8 km with about 465 kt, against the recorded ~30 km and 400–500 kt.</div><div class="teach"><b>Teaches</b>why a stony body the size of Chelyabinsk's bursts high in the air.</div></div></div>
+<div class="feat flip"><div class="media"><video class="clip" muted playsinline loop preload="none" poster="img/clip_debris_cascade.jpg" aria-label="Low orbit filling with objects in a what-if run"><source src="img/clip_debris_cascade.mp4" type="video/mp4"></video><div class="capt">A what-if run to 2074 that adds a megaconstellation and one more anti-satellite test.</div></div><div class="txt"><span class="tag">Space · orbital debris</span><h3>Debris cascade</h3><p>Today's low Earth orbit, about 30,000 objects from the public CelesTrak catalogue, runs forward for decades under NASA's standard breakup model. Every object is a dot on its own orbit, with Kepler's equation solved on the graphics card. A 40-seed Monte Carlo spread gives a critical number for each altitude shell. You can also knock fictional asteroids into the atmosphere and watch the chain reactions.</p><div class="key"><b>Key</b>Cosmos 1408's fragment count comes out at 1,371 against 1,806 observed; Fengyun-1C's at 867 against 3,532, and the table says so.</div><div class="teach"><b>Teaches</b>how one collision in orbit can seed the next.</div></div></div>
+<div class="feat"><div class="media"><video class="clip" muted playsinline loop preload="none" poster="img/clip_quake_softstorey.jpg" aria-label="Two apartment frames on the shake table"><source src="img/clip_quake_softstorey.mp4" type="video/mp4"></video><div class="capt">The shake table on the recorded 1994 ground motion: the soft-storey building on the left fails, and its braced twin on the right stands. Below: a Demolition collapse in playback and the two frames after the shaking.</div><div class="strip two"><img src="img/midcollapse_playback_1366x768.png" alt="A Demolition collapse in playback"><img src="img/quake_collapse.webp" alt="The soft-storey frame down and its braced twin standing"></div></div><div class="txt"><span class="tag">Structures · earthquakes</span><h3>Demolition sandbox and Quake shake table</h3><p>A 3D frame solver works out demand against capacity for every member, and falling debris runs in a physics engine. Before each run you predict whether the building will stand and are scored against the result. Two computer players play Reverse Jenga, explaining each pull. Towers go up to a mile-high design, with a lesson on the square-cube law. The shake table drives the same frame with recorded earthquakes.</p><div class="key"><b>Key</b>On the recorded 1994 ground motion, a soft-storey building fails at 4.5 s while its retrofit stands.</div><div class="teach"><b>Teaches</b>why a soft-storey building fails first, and what bracing its ground storey changes.</div></div></div>
+<div class="feat flip"><div class="media"><img src="img/die_d20_peridot_bevel.png" alt=""><div class="capt">A d20 cut from peridot, with its fairness check beside it.</div></div><div class="txt"><span class="tag">Optics · gemmology</span><h3>Jeweler and the Dice Maker</h3><p>A rough crystal is cut one facet at a time and ray-traced with each stone's refractive index and dispersion, then graded, valued and set. The Dice Maker turns the same renderer on gem dice and checks each one's fairness by rolling it 10,000 times.</p><div class="key"><b>Key</b>It replays the Cullinan's 3,106 ct rough into Cullinan I–IX at their recorded weights.</div><div class="teach"><b>Teaches</b>how refractive index and dispersion send light back out of a cut stone.</div></div></div>
+<div class="feat"><div class="media"><img src="img/galton_path.png" alt=""><div class="capt">The Galton waterfall.</div></div><div class="txt"><span class="tag">Calm technology · live data</span><h3>The Ambient suite</h3><p>Visuals for a ceiling projector or a night screen. The lava lamp's wax follows live data, the outdoor temperature or local traffic, and one live extra runs at a time: a sparkle for each new Wikipedia article, a pulse for each USGS earthquake, or an aurora glow from NOAA's Kp index. The Galton board's bins drain, so its bell curve keeps forming and never freezes.</p><div class="key"><b>Key</b>Several live variables read at a glance, with your location coarsened for privacy. The lamp at the top of this page is the same idea.</div><div class="teach"><b>Teaches</b>how a calm display can carry several live signals at once.</div></div></div>
+<div class="feat flip"><div class="media"><video class="clip" muted playsinline loop preload="none" poster="img/clip_fx_wilson.jpg" aria-label="A surface charge in humid air, slowed down"><source src="img/clip_fx_wilson.mp4" type="video/mp4"></video><div class="capt">A 1,000 kg surface charge in humid air, slowed down: the shock front, then the condensation cloud. Below: the shock front at 30 ms, an incendiary raid merging over 20 minutes, and a rod from orbit.</div><div class="strip"><img src="img/shock_0.030s.webp" alt="The shock front at 30 ms"><img src="img/inc_fires_merged_20min.jpg" alt=""><img src="img/rod_bld1_hit.jpg" alt=""></div></div><div class="txt"><span class="tag">Effects · structures · scenarios</span><h3>Effects bench and Air Strike: movie effects made real</h3><p>It started from the look of film explosions and became a set of test benches. The Effects bench shows the shock front bending light as high-speed film does, sized by Kingery-Bulmash and Rankine-Hugoniot; a humidity slider forms a Wilson condensation cloud where the air drops below its dew point. It films at up to 100,000 frames a second, and close in the blast outruns its own sound.</p><p>Air Strike carries the same physics into whole scenes, from the 1600s to invented futures: how buildings and simulated people fare under blast and fire, and how fire spreads house to house by construction type. Future scenarios include tungsten rods dropped from orbit on the Orbital sandbox's own code, and a domed Mars colony built to NASA figures.</p><div class="key"><b>Key</b>A rod released from 400 km reaches the ground in 5 min 5 s, and its card explains that only about 4% of its energy reaches the air as blast.</div><div class="teach"><b>Teaches</b>why a blast in humid air can make its own cloud.</div><div class="note">Draft assets: some Air Strike aircraft models are made from photos. A commercial phase would license them or replace them with original work.</div></div></div>
+<div class="feat"><div class="media"><video class="clip" muted playsinline loop preload="none" poster="img/clip_cardroom_tells.jpg" aria-label="Five players at the Card Room table during a hand"><source src="img/clip_cardroom_tells.mp4" type="video/mp4"></video><div class="capt">Watching a hand from your seat: the faces and the smoke are all you get to read.</div></div><div class="txt"><span class="tag">Visual signals · behaviour</span><h3>Card Room</h3><p>The back room of an 1884 saloon in 3D, played against faces with expressions. Everything you read off the other players is a visual signal: who looks away, who stares, the ashtray that fills faster under pressure, smoke blown at a rival. A &ldquo;What you noticed&rdquo; panel lists the tells you caught, and each tell is labelled by how well research supports it.</p><p>A facial coach at your shoulder nods or winces at your play and gives its reason, using only what you can see.</p><div class="key"><b>Key</b>Only the arm's push of chips has study support (Slepian et al. 2013); the classic book tells are marked untested. The coach reacts about 14 times per 100 good decisions and 17 per 100 sloppy ones, so it doesn't nag.</div><div class="teach"><b>Teaches</b>which poker tells have research behind them.</div></div></div>
+<div class="feat flip"><div class="media"><img src="img/watch_gods_eye.png" alt=""><div class="capt">Tarneeb, watched with God's-eye and commentary on: each bid comes with its reason.</div></div><div class="txt"><span class="tag">Learning · games of the world</span><h3>The Card Club</h3><p>A large-print club for learning card games across every family: trick-taking, rummy, capture, bridge and a poker room that runs in historical order back to primero, with dozens of international games among them. You can watch the members play each other with every move's reason shown, switch on a god's-eye view, or deal a hand of your choosing mid-game.</p><div class="key"><b>Key</b>Bridge is played on SAYC written as data, about 150 rules each tied to its booklet page; the capture games cite pagat and the WBF Laws.</div><div class="teach"><b>Teaches</b>how bridge bidding works as a written system.</div></div></div>
+<div class="feat"><div class="media"><video class="clip" muted playsinline loop preload="none" poster="img/clip_billiards_break.jpg" aria-label="A nine-ball break in a watched match"><source src="img/clip_billiards_break.mp4" type="video/mp4"></video><div class="capt">A nine-ball break in a watched match, in real time.</div></div><div class="txt"><span class="tag">Sports · physics</span><h3>Billiards</h3><p>Eight-ball, snooker, three-cushion and about 14 more games on published billiards physics. In a watched match, each AI player shows its reasoning, odds and rejected alternatives before every shot. A &ldquo;beyond human&rdquo; mode pushes balls to 150 m/s, with damage from material data.</p><div class="key"><b>Key</b>Throw matches Alciatore's published figures to within 0.05°. A 12 m/s break scorches the cloth to 289 °C, and balls break at about 33 m/s.</div><div class="teach"><b>Teaches</b>how spin and friction make a struck ball throw off its line.</div></div></div>
+<div class="feat flip"><div class="media"><img src="img/v070_1989_follow_slowmo_into_wreck.png" alt=""></div><div class="txt"><span class="tag">Rail physics</span><h3>Train wreck</h3><p>The NTSB report on the 1989 San Bernardino runaway as a model you can run: brake-pipe signals, wheel heat, shoe burn-away and the pile-up. Era presets run from an 1890s 4-4-0 on straight air to modern ECP brakes and PTC.</p><div class="key"><b>Key</b>The derailment point lands at MP 486.63 against the report's 486.6–486.8; derailment speed comes out at 151 mph against 100–110, and the table shows both.</div><div class="teach"><b>Teaches</b>how heat and worn brake shoes let a heavy train run away on a downgrade.</div></div></div>
 
 <h2>Minds inside the apps</h2>
 <p class="lede">Many of the apps are populated by AI agents, each held to what it could know.</p>
@@ -121,6 +136,7 @@
 <div class="tile"><img src="img/07_planner_mars_porkchop.png" alt=""><div class="body"><span class="tag">Space education</span><h3>Maneuver</h3><p>Ten orbital-mechanics lessons, each ending in &ldquo;try the burn&rdquo;, and a porkchop planner for any date from 1800 to 2050.</p><div class="key"><b>Key</b>Mission checks fixed before the first run: Apollo 11 TLI within 0.8%, Perseverance within 0.6%.</div></div></div>
 <div class="tile"><img src="img/strike_truss.png" alt=""><div class="body"><span class="tag">Space · structures</span><h3>Space demolition (ISS)</h3><p>Debris strikes on a 226-node, 420 t model of the ISS frame. Strikes stack, each module has a leak clock, and you can shut the hatches.</p><div class="key"><b>Key</b>Christiansen's ballistic-limit figure is reproduced: 0.66 cm at 7 km/s and 0.52 cm at 10 km/s.</div></div></div>
 <div class="tile"><img src="img/craps_loaded_dice_tracker_autobet.png" alt=""><div class="body"><span class="tag">Statistics</span><h3>The Dice tray</h3><p>Loaded dice made with offset-mass physics, so no other part of the code knows a die is loaded. A detective's desk scores your guesses for calibration.</p><div class="key"><b>Key</b>A loaded pair looks unusual at 400 throws and is flagged by 800.</div></div></div>
+<div class="tile" id="deskTile"><div class="desk"><canvas id="dice" width="300" height="300" role="img" aria-label="A live histogram of two-dice totals against the fair expectation"></canvas></div><div class="body"><span class="tag">Live on this page</span><h3>A dice desk</h3><p>Two dice thrown again and again in your browser. The bars are the totals so far; the outline is what a fair pair should give. Load the dice and watch how many throws it takes before the bars pull away from the outline.</p><div class="ctl"><button type="button" id="dPause" aria-pressed="false">Pause</button><button type="button" id="dLoad" aria-pressed="false">Load the dice</button><button type="button" id="dReset">Start again</button></div><div class="teach"><b>Teaches</b>why a few dozen throws can't tell a loaded pair from luck.</div></div></div>
 <div class="tile"><img src="img/mj070_resumed_hand_1440.png" alt=""><div class="body"><span class="tag">Teaching · AI players</span><h3>Mahjong</h3><p>3D mahjong in four rulesets, with lessons, a coach and tournaments, built for watching and learning.</p><div class="key"><b>Key</b>A test checks that no AI player sees hidden tiles, and it caught one leak.</div></div></div>
 <div class="tile"><img src="img/hr_stand_winners_circle.png" alt=""><div class="body"><span class="tag">Genetics</span><h3>Horse racing</h3><p>Horses bred from equine genes: MSTN for sprinter or stayer, colour genes and an inbreeding coefficient, racing on a full pari-mutuel tote.</p><div class="key"><b>Key</b>The favourite wins 34.5% of the time, against about 33% in published racing results.</div></div></div>
 </div>
@@ -167,12 +183,34 @@
 </div>
 <h2>How it's built</h2>
 <p class="lede">Since late October I've directed a crew of AI coding agents through about 40 interactive simulations.</p>
-<div class="stats">
-  <div><b>~330</b>builds handed over, 20 Oct – 29 Nov</div>
-  <div><b>178</b>versioned releases of 39 apps, 21–29 Nov</div>
-  <div><b>146</b>confirmed by hash on a second machine</div>
-  <div><b>47</b>shared libraries, ~25 used by 3+ apps</div>
-</div>
+<figure class="crew"><svg viewBox="0 0 860 300" role="img" aria-labelledby="crewT crewD"><title id="crewT">How the crew works</title><desc id="crewD">I brief the coordinator, which is a Claude session. It briefs one Claude builder per app. Each builder registers its checks before a run. The coordinator reviews the shots, and the release comes back to me to play.</desc>
+<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3a7ad"/></marker></defs>
+<g font-family="ui-sans-serif,system-ui,sans-serif" text-anchor="middle">
+<rect x="10" y="20" width="230" height="84" rx="10" fill="#181b20" stroke="#e0a458"/>
+<text x="125" y="54" font-size="18" fill="#e8e6e1" font-weight="600">Glenn</text>
+<text x="125" y="78" font-size="13" fill="#a3a7ad">product owner and QA</text>
+<rect x="315" y="20" width="230" height="84" rx="10" fill="#181b20" stroke="#6fa8dc"/>
+<text x="430" y="54" font-size="18" fill="#e8e6e1" font-weight="600">Coordinator</text>
+<text x="430" y="78" font-size="13" fill="#a3a7ad">a Claude session: briefs, shot review</text>
+<rect x="620" y="20" width="230" height="84" rx="10" fill="#181b20" stroke="#6fa8dc"/>
+<text x="735" y="54" font-size="18" fill="#e8e6e1" font-weight="600">Builders</text>
+<text x="735" y="78" font-size="13" fill="#a3a7ad">Claude, one per app</text>
+<rect x="620" y="196" width="230" height="84" rx="10" fill="#14171b" stroke="#2a2f37"/>
+<text x="735" y="232" font-size="15" fill="#e8e6e1">Checks registered</text>
+<text x="735" y="254" font-size="13" fill="#a3a7ad">before each run</text>
+<rect x="315" y="196" width="230" height="84" rx="10" fill="#14171b" stroke="#2a2f37"/>
+<text x="430" y="232" font-size="15" fill="#e8e6e1">Shot review</text>
+<text x="430" y="254" font-size="13" fill="#a3a7ad">by the coordinator</text>
+<rect x="10" y="196" width="230" height="84" rx="10" fill="#14171b" stroke="#2a2f37"/>
+<text x="125" y="232" font-size="15" fill="#e8e6e1">Release</text>
+<text x="125" y="254" font-size="13" fill="#a3a7ad">I play each build</text>
+</g>
+<g stroke="#a3a7ad" stroke-width="1.6" fill="none" marker-end="url(#arw)">
+<path d="M242 62H311"/><path d="M547 62H616"/><path d="M735 106V192"/><path d="M618 238H549"/><path d="M313 238H244"/><path d="M125 194V108"/>
+</g>
+<g font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#a3a7ad">
+<text x="277" y="52" text-anchor="middle">notes</text><text x="582" y="52" text-anchor="middle">briefs</text><text x="135" y="155">findings</text>
+</g></svg></figure>
 <div class="how">
   <div><h3>A coordinator and a builder per app</h3><p>A coordinating Claude session turns my play-testing notes, often a single line, into scoped briefs. Each builder owns one app and reports what changed, what it checked and what came out red.</p></div>
   <div><h3>Checks written down before the first run</h3><p>With a period crew aboard, a steamboat's season returned −13% against a sourced 8–10%. That result stayed on the board, and the decision came to me.</p></div>
@@ -186,5 +224,71 @@
 <p class="lede">Twenty years in ad tech and digital media. Before and alongside that: video production for eSimGames' Steel Beasts, a professional tank simulator used by NATO militaries; Sony Online Entertainment (Jeopardy! Online); and publisher-side ad operations for Armor Games.</p>
 <footer>I direct the work and make the decisions. Claude builders write the code, and a coordinating Claude session reviews each build before release. Playable builds are available on request. · <a href="https://www.linkedin.com/in/glenn-highcove-ab08162">LinkedIn</a></footer>
 </div>
+<script>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const clips = [...document.querySelectorAll('video.clip')];
+  const seen = new Map();
+  const sync = (v) => { if (!still.matches && seen.get(v)) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else if (!v.paused) v.pause(); };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { for (const e of es) { seen.set(e.target, e.isIntersecting); sync(e.target); } }, { threshold: 0.25 });
+    clips.forEach((v) => io.observe(v));
+  }
+  still.addEventListener && still.addEventListener('change', () => clips.forEach(sync));
+
+  // The dice desk: sampling made visible. Two dice, the totals so far as bars, the fair expectation as an outline.
+  const cv = document.getElementById('dice'); if (!cv) return;
+  const g = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), W = 300, H = 300;
+  cv.width = W * dpr; cv.height = H * dpr; g.scale(dpr, dpr);
+  const FAIR = [1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1].map((k) => k / 36);
+  const LOAD = [0.15, 0.15, 0.15, 0.15, 0.15, 0.25];   // the desk's own loading: one die lands six a quarter of the time
+  let counts, n, last, loaded = false, paused = still.matches, onScreen = false, raf = 0, prev = 0;
+  window.__deskFrames = 0;
+  const face = (w) => { if (!w) return 1 + Math.floor(Math.random() * 6); let r = Math.random(); for (let i = 0; i < 6; i++) { r -= LOAD[i]; if (r < 0) return i + 1; } return 6; };
+  const reset = () => { counts = new Array(11).fill(0); n = 0; last = [1, 1]; };
+  const throwOne = () => { const a = face(loaded), b = face(false); counts[a + b - 2]++; n++; last = [a, b]; };
+  const pip = (x, y, v, s) => {
+    g.fillStyle = '#e8e6e1'; g.beginPath(); g.roundRect ? g.roundRect(x, y, s, s, 6) : g.rect(x, y, s, s); g.fill();
+    const P = { 1: [[1, 1]], 2: [[0, 0], [2, 2]], 3: [[0, 0], [1, 1], [2, 2]], 4: [[0, 0], [2, 0], [0, 2], [2, 2]], 5: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], 6: [[0, 0], [2, 0], [0, 1], [2, 1], [0, 2], [2, 2]] }[v];
+    g.fillStyle = '#101215'; for (const [i, j] of P) { g.beginPath(); g.arc(x + s * (0.25 + 0.25 * i), y + s * (0.25 + 0.25 * j), s * 0.08, 0, 7); g.fill(); }
+  };
+  const draw = () => {
+    g.fillStyle = '#0c0e11'; g.fillRect(0, 0, W, H);
+    pip(98, 10, last[0], 46); pip(156, 10, last[1], 46);
+    const x0 = 14, bw = 24.7, y0 = 262, hMax = 176, top = 0.3;
+    for (let k = 0; k < 11; k++) {
+      const p = n ? counts[k] / n : 0, h = Math.min(1, p / top) * hMax;
+      g.fillStyle = loaded ? '#d0675b' : '#e0a458'; g.fillRect(x0 + k * bw + 2, y0 - h, bw - 4, h);
+      g.fillStyle = '#a3a7ad'; g.font = '11px ui-sans-serif,system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(String(k + 2), x0 + k * bw + bw / 2, y0 + 14);
+    }
+    g.strokeStyle = '#6fa8dc'; g.lineWidth = 2; g.beginPath();
+    for (let k = 0; k < 11; k++) { const y = y0 - (FAIR[k] / top) * hMax, xa = x0 + k * bw, xb = xa + bw; if (k === 0) g.moveTo(xa, y); else g.lineTo(xa, y); g.lineTo(xb, y); }
+    g.stroke();
+    g.fillStyle = '#e8e6e1'; g.font = '13px ui-sans-serif,system-ui,sans-serif'; g.textAlign = 'left';
+    g.fillText(n.toLocaleString('en-US') + ' throws', 14, 296); g.textAlign = 'right'; g.fillStyle = '#a3a7ad';
+    g.fillText(loaded ? 'loaded' : 'fair dice', 286, 296);
+  };
+  const frame = (t) => {
+    raf = 0; if (paused || !onScreen || document.hidden) return;
+    raf = requestAnimationFrame(frame);
+    if (t - prev < 1000 / 30) return;            // 30 fps cap
+    prev = t; window.__deskFrames++;
+    const k = n < 60 ? 1 : n < 400 ? 3 : n < 2000 ? 10 : 25;
+    for (let i = 0; i < k; i++) throwOne();
+    if (n >= 6000) reset();
+    draw();
+  };
+  const run = () => { if (!raf && !paused && onScreen && !document.hidden) raf = requestAnimationFrame(frame); };
+  const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+  const bP = document.getElementById('dPause'), bL = document.getElementById('dLoad');
+  const label = () => { bP.textContent = paused ? 'Play' : 'Pause'; bP.setAttribute('aria-pressed', String(paused)); bL.textContent = loaded ? 'Fair dice' : 'Load the dice'; bL.setAttribute('aria-pressed', String(loaded)); };
+  bP.addEventListener('click', () => { paused = !paused; label(); paused ? stop() : run(); });
+  bL.addEventListener('click', () => { loaded = !loaded; reset(); label(); draw(); });
+  document.getElementById('dReset').addEventListener('click', () => { reset(); draw(); });
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : run()));
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; onScreen ? run() : stop(); }).observe(cv);
+  reset(); label(); draw();
+})();
+</script>
 </body>
 </html>
